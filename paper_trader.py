@@ -25,21 +25,46 @@ STOP_LOSS = -0.08
 TAKE_PROFIT = 0.15
 
 
+def _get_text(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 paper-trading-research/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read().decode("utf-8", "replace")
+
+
+def _yahoo_symbol(name: str) -> str:
+    if name == "BRK.B":
+        return "BRK-B"
+    if name == "XAUUSD":
+        return "GC=F"
+    if len(name) == 6 and name.isalpha() and name not in {"GOOGL"}:
+        return name + "=X"
+    return name
+
+
 def fetch_stooq() -> dict[str, float]:
-    codes = ",".join(SYMBOLS.values())
-    url = "https://stooq.com/q/l/?" + urllib.parse.urlencode(
-        {"s": codes, "f": "sd2t2ohlcv", "h": "", "e": "csv"}
-    )
-    req = urllib.request.Request(url, headers={"User-Agent": "paper-trading-research/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        text = resp.read().decode("utf-8", "replace")
-    by_code = {}
-    for row in csv.DictReader(text.splitlines()):
+    prices: dict[str, float] = {}
+    for name, code in SYMBOLS.items():
+        # Stooq: one symbol per request is the most reliable form.
         try:
-            by_code[row["Symbol"].lower()] = float(row["Close"])
-        except (KeyError, TypeError, ValueError):
+            url = f"https://stooq.com/q/l/?s={urllib.parse.quote(code)}&f=sd2t2ohlcv&h&e=csv"
+            rows = list(csv.DictReader(_get_text(url).splitlines()))
+            price = float(rows[0]["Close"])
+            if price > 0:
+                prices[name] = price
+                continue
+        except Exception:
+            pass
+        # Fallback: Yahoo Finance current quote.
+        try:
+            yahoo = urllib.parse.quote(_yahoo_symbol(name), safe="")
+            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{yahoo}?interval=1m&range=1d"
+            data = json.loads(_get_text(url))
+            price = float(data["chart"]["result"][0]["meta"]["regularMarketPrice"])
+            if price > 0:
+                prices[name] = price
+        except Exception:
             continue
-    return {name: by_code[code] for name, code in SYMBOLS.items() if code in by_code and by_code[code] > 0}
+    return prices
 
 
 def fetch_coingecko() -> dict[str, float]:
