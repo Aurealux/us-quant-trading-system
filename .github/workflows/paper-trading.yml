@@ -1,0 +1,35 @@
+name: Paper Trading
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+jobs:
+  paper-trading:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run current-price paper trading
+        run: python paper_trader.py
+      - name: Save paper-trading data to this repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json paper_log.csv
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Update paper trading data [skip ci]"
+            git push
+          fi
