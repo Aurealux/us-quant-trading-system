@@ -125,8 +125,8 @@
       "fee": 0.045
     }
   ],
-  "runs": 19,
-  "last_run": "2026-12-26T00:20:10.381631+00:00",
+  "runs": 20,
+  "last_run": "2026-12-26T06:20:58.516123+00:00",
   "last_prices": {
     "NVDA": 141.83,
     "MSFT": 466.63,
@@ -146,11 +146,11 @@
   "strategy_version": "v1-2026-12-22",
   "data_quality": {
     "data_status": "SESSION_CLOSED",
-    "market_status": "AFTER_HOURS",
+    "market_status": "CLOSED_WEEKEND",
     "price_source": "stooq",
-    "fetched_utc": "2026-12-26T00:20:17.528689+00:00",
+    "fetched_utc": "2026-12-26T06:21:03.257147+00:00",
     "coverage": 1.0,
-    "gap_minutes": 237.0,
+    "gap_minutes": 360.8,
     "provisional": true,
     "fetch_error": ""
   },
@@ -294,6 +294,19 @@
       "data_status": "SESSION_CLOSED",
       "coverage": 1.0,
       "gap_minutes": 237.0,
+      "equity": 1018.35,
+      "provisional": true,
+      "fetch_error": ""
+    },
+    {
+      "started_utc": "2026-12-26T06:20:58.516123+00:00",
+      "fetched_utc": "2026-12-26T06:21:03.257147+00:00",
+      "asset_class": "us_stock",
+      "price_source": "stooq",
+      "market_status": "CLOSED_WEEKEND",
+      "data_status": "SESSION_CLOSED",
+      "coverage": 1.0,
+      "gap_minutes": 360.8,
       "equity": 1018.35,
       "provisional": true,
       "fetch_error": ""
