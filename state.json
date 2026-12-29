@@ -125,33 +125,33 @@
       "fee": 0.045
     }
   ],
-  "runs": 33,
-  "last_run": "2026-12-29T11:37:56.859861+00:00",
+  "runs": 34,
+  "last_run": "2026-12-29T19:06:26.117944+00:00",
   "last_prices": {
-    "NVDA": 141.85,
-    "MSFT": 463.73,
-    "AMZN": 274.04,
-    "META": 729.11,
-    "GOOGL": 290.16,
-    "AVGO": 404.12,
-    "COST": 1053.08,
-    "LLY": 1346.24,
-    "V": 447.08,
-    "MA": 682.01
+    "NVDA": 139.76,
+    "MSFT": 460.97,
+    "AMZN": 273.515,
+    "META": 722.34,
+    "GOOGL": 285.42,
+    "AVGO": 399.024,
+    "COST": 1055.56,
+    "LLY": 1349.08,
+    "V": 446.665,
+    "MA": 684.38
   },
-  "equity": 1016.5609537915051,
-  "drawdown": -0.0017552318851701276,
+  "equity": 1011.693333711508,
+  "drawdown": -0.006535148190144002,
   "first_run_date": "2026-12-21",
   "forward_days": 9,
   "strategy_version": "v1-2026-12-22",
   "data_quality": {
-    "data_status": "SESSION_CLOSED",
-    "market_status": "PRE_MARKET",
+    "data_status": "DELAYED",
+    "market_status": "OPEN",
     "price_source": "stooq",
-    "fetched_utc": "2026-12-29T11:38:03.995561+00:00",
+    "fetched_utc": "2026-12-29T19:06:30.992502+00:00",
     "coverage": 1.0,
-    "gap_minutes": 477.9,
-    "provisional": true,
+    "gap_minutes": 448.5,
+    "provisional": false,
     "fetch_error": ""
   },
   "heartbeat_history": [
@@ -478,6 +478,19 @@
       "gap_minutes": 477.9,
       "equity": 1016.56,
       "provisional": true,
+      "fetch_error": ""
+    },
+    {
+      "started_utc": "2026-12-29T19:06:26.117944+00:00",
+      "fetched_utc": "2026-12-29T19:06:30.992502+00:00",
+      "asset_class": "us_stock",
+      "price_source": "stooq",
+      "market_status": "OPEN",
+      "data_status": "DELAYED",
+      "coverage": 1.0,
+      "gap_minutes": 448.5,
+      "equity": 1011.69,
+      "provisional": false,
       "fetch_error": ""
     }
   ]
